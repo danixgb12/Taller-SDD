@@ -13,7 +13,7 @@ public class ServicioReservas {
 
     public static final int HORA_APERTURA = 7;
     public static final int HORA_CIERRE = 21;
-    public static final int MAX_RESERVAS_POR_ESTUDIANTE = 2;
+    public static final int MAX_RESERVAS_POR_ESTUDIANTE = 3;
     public static final int HORAS_ANTICIPACION_CANCELACION = 1;
 
     private final List<Reserva> reservas = new ArrayList<>();

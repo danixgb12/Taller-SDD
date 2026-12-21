@@ -1,8 +1,7 @@
-# Tareas · HU-02
+# Tareas · HU-02 · Cancelar una reserva
 
-Marca cada tarea con [x] cuando la termines. Cada criterio de la especificación debe aparecer en al menos una tarea.
-
-- [ ] T-01 · Escribir la prueba de CA-06.
-- [ ] T-02 · Escribir las pruebas de [COMPLETAR].
-- [ ] T-03 · Agregar a `ServicioReservas` el método definido en el plan.
-- [ ] T-04 · Implementar [COMPLETAR: qué criterios, en qué orden].
+- [ ] T1 · Escribir las pruebas de CA-06 (cancelación a tiempo) en CancelarTest. Verifica: CA-06
+- [ ] T2 · Escribir las pruebas de CA-07 (cancelación tardía) en CancelarTest. Verifica: CA-07
+- [ ] T3 · Escribir las pruebas de CA-08 (reserva de otra persona) en CancelarTest. Verifica: CA-08
+- [ ] T4 · Escribir las pruebas de CA-09 (reserva inexistente) en CancelarTest. Verifica: CA-09
+- [ ] T5 · Implementar cancelar() en ServicioReservas según plan.md. Cumple: CA-06, CA-07, CA-08, CA-09

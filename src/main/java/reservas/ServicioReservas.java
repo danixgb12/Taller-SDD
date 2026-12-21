@@ -14,6 +14,7 @@ public class ServicioReservas {
     public static final int HORA_APERTURA = 7;
     public static final int HORA_CIERRE = 21;
     public static final int MAX_RESERVAS_POR_ESTUDIANTE = 2;
+    public static final int HORAS_ANTICIPACION_CANCELACION = 1;
 
     private final List<Reserva> reservas = new ArrayList<>();
     private int siguienteId = 1;
@@ -51,6 +52,29 @@ public class ServicioReservas {
         return nueva;
     }
 
+    /** HU-02 · Cancelar una reserva (CA-06 a CA-09). */
+    public void cancelar(int idReserva, String estudiante, LocalDateTime ahora) {
+        // CA-09: la reserva debe existir
+        Reserva encontrada = buscar(idReserva);
+        if (encontrada == null) {
+            throw new IllegalArgumentException("La reserva no existe");
+        }
+
+        // CA-08: solo quien hizo la reserva puede cancelar
+        if (!encontrada.getEstudiante().equals(estudiante)) {
+            throw new IllegalStateException("Solo quien hizo la reserva puede cancelar");
+        }
+
+        // CA-07: se requiere al menos 1 hora de anticipación
+        LocalDateTime limiteCancelacion = encontrada.getInicio().minusHours(HORAS_ANTICIPACION_CANCELACION);
+        if (ahora.isAfter(limiteCancelacion)) {
+            throw new IllegalStateException("Solo se puede cancelar con al menos 1 hora de anticipación");
+        }
+
+        // CA-06: elimina la reserva, liberando el laboratorio y el cupo del estudiante
+        reservas.remove(encontrada);
+    }
+
     /** Reservas registradas de un estudiante. */
     public List<Reserva> reservasDe(String estudiante) {
         List<Reserva> resultado = new ArrayList<>();
@@ -81,20 +105,5 @@ public class ServicioReservas {
         }
         return true;
     }
-
-    /** HU-02 · Cancelar una reserva existente de un estudiante. */
-    public Reserva cancelar(int idReserva, String estudiante) {
-        Reserva reserva = buscar(idReserva);
-
-        if (reserva == null) {
-            throw new IllegalArgumentException("No existe una reserva con el número " + idReserva);
-        }
-
-        if (!reserva.getEstudiante().equals(estudiante)) {
-            throw new IllegalStateException("No puedes cancelar una reserva que pertenece a otro estudiante");
-        }
-
-        reservas.remove(reserva);
-        return reserva;
-    }
 }
+

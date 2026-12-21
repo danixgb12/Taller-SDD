@@ -1,34 +1,16 @@
-# \# HU-02 · Cancelar una reserva
+# HU-02 · Cancelar una reserva
 
-# 
+**Como** estudiante **quiero** cancelar una reserva de laboratorio existente **para** liberar el espacio cuando ya no lo necesite y recuperar mi cupo disponible.
 
-# \*\*Como\*\* \[COMPLETAR: quién] \*\*quiero\*\* \[COMPLETAR: qué] \*\*para\*\* \[COMPLETAR: para qué].
+## Criterios de aceptación
 
-# 
+- **CA-06 · Cancelación a tiempo.** Dado una reserva que empieza en al menos 1 hora, cuando el estudiante que la hizo la cancela, entonces el laboratorio queda libre y la reserva deja de contar para el límite de reservas del estudiante.
+- **CA-07 · Cancelación tardía.** Dado una reserva que empieza en menos de 1 hora, cuando el estudiante que la hizo intenta cancelarla, entonces el sistema rechaza la cancelación con el mensaje «Solo se puede cancelar con al menos 1 hora de anticipación».
+- **CA-08 · Reserva de otra persona.** Dado una reserva hecha por otro estudiante, cuando un estudiante intenta cancelarla, entonces el sistema rechaza la cancelación con el mensaje «Solo quien hizo la reserva puede cancelar».
+- **CA-09 · Reserva inexistente.** Dado un identificador de reserva que no existe, cuando un estudiante intenta cancelarla, entonces el sistema rechaza la cancelación con el mensaje «La reserva no existe».
 
-# \## Criterios de aceptación
+## Fuera de alcance
 
-# 
+- Reprogramar o modificar el horario de una reserva existente (debe cancelarse y crearse una nueva).
 
-# \- \*\*CA-06 · Cancelación a tiempo.\*\* Dado \[COMPLETAR], cuando \[COMPLETAR], entonces \[COMPLETAR].
-
-# &#x20; \[NECESITA ACLARACIÓN: ¿con cuánta anticipación mínima se puede cancelar una reserva?]
-
-# &#x20; \[NECESITA ACLARACIÓN: después de cancelar, ¿qué pasa con el laboratorio y con el límite de reservas del estudiante?]
-
-# \- \*\*CA-07 · Cancelación tardía.\*\* Dado \[COMPLETAR], cuando \[COMPLETAR], entonces el sistema rechaza la cancelación con el mensaje «\[COMPLETAR]».
-
-# \- \*\*CA-08 · Reserva de otra persona.\*\* Dado \[COMPLETAR], cuando \[COMPLETAR], entonces \[COMPLETAR].
-
-# &#x20; \[NECESITA ACLARACIÓN: ¿puede un estudiante cancelar la reserva de otro? ¿Qué mensaje se muestra?]
-
-# \- \*\*CA-09 · Reserva inexistente.\*\* Dado \[COMPLETAR], cuando \[COMPLETAR], entonces el sistema rechaza la cancelación con el mensaje «\[COMPLETAR]».
-
-# 
-
-# \## Fuera de alcance
-
-# 
-
-# \- \[COMPLETAR: algo que esta historia NO incluye]
 
